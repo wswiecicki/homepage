@@ -2,19 +2,13 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'zod';
 
-const projectsCollection = defineCollection({
-    loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+const workCollection = defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
     schema: z.object({
         title: z.string(),
-        logos: z
-            .array(
-                z.object({
-                    src: z.string(),
-                    alt: z.string().optional(),
-                })
-            )
-            .optional(),
-        order: z.number().optional(),
+        order: z.number(),
+        summary: z.string(),
+        stack: z.array(z.string()),
     }),
 });
 
@@ -32,16 +26,7 @@ const blogCollection = defineCollection({
     }),
 });
 
-const aboutCollection = defineCollection({
-    loader: glob({ pattern: '**/*.md', base: './src/content/about' }),
-    schema: z.object({
-        title: z.string(),
-        order: z.number().optional(),
-    }),
-});
-
 export const collections = {
-    projects: projectsCollection,
+    work: workCollection,
     blog: blogCollection,
-    about: aboutCollection,
 };

@@ -6,17 +6,15 @@
     --color-bg-item-translucent: rgba(255, 255, 255, 0.05);
     --color-bg-post-translucent: rgba(20, 20, 20, 0.6);
     --color-accent: #bf4e30;
+    --color-accent-text: #e0754f;
+    --color-text-strong: #e3dcca;
+    --color-bg-hover: rgba(255, 255, 255, 0.08);
     --color-text-shadow-hover: #ada175a0;
 }
 
 html {
     background-color: var(--color-bg-primary);
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
-
-html::-webkit-scrollbar {
-    display: none;
+    scrollbar-color: var(--color-border-item-translucent) var(--color-bg-primary);
 }
 
 body {
@@ -38,6 +36,14 @@ h1 {
     font-size: 2.5rem;
 }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--color-accent-text);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
 canvas {
     width: 100%;
     height: 100%;
@@ -56,7 +62,6 @@ button, a {
     padding: 0;
     font: inherit;
     cursor: pointer;
-    outline: inherit;
     -webkit-transition: 300ms;
     transition: 300ms;
 }
@@ -76,7 +81,6 @@ details summary {
     margin: -0.5rem;
     border-bottom: 1px solid var(--color-border-item);
     transition: background-color 0.2s ease-in-out;
-    outline: none;
 }
 
 details summary:hover {
@@ -121,7 +125,7 @@ pre code {
 
 :not(pre) > code {
     background-color: var(--color-bg-item-translucent);
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     padding: 0.2em 0.4em;
     border-radius: 4px;
     font-size: 0.85em;
@@ -187,5 +191,40 @@ article h5 {
     100% {
         transform: scale(1) rotate(0deg);
         opacity: 1;
+    }
+}
+
+.page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 5rem;
+}
+
+.page p {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    max-width: 62ch;
+}
+
+.page p a {
+    color: var(--color-text-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-text);
+    text-underline-offset: 4px;
+}
+
+@media (min-width: 786px) {
+    .page {
+        padding: 4rem 2rem 7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
     }
 }

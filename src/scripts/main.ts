@@ -43,6 +43,5 @@ background();
 initializeCodeBlockCopyButtons();
 
 document.addEventListener('astro:after-swap', () => {
-    background();
     initializeCodeBlockCopyButtons();
 });

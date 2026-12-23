@@ -8,6 +8,7 @@ import '@fontsource/ubuntu-mono/700';
 import Navigation from '@components/Navigation.astro';
 import Seo, { type Props as SeoProps } from '@components/Seo.astro';
 import { ClientRouter } from 'astro:transitions';
+import { SITE } from '@lib/site';
 
 export type Props = SeoProps;
 const seo = Astro.props;
@@ -21,14 +22,17 @@ const seo = Astro.props;
         <Seo {...seo} />
     </head>
     <body>
-        <canvas></canvas>
+        <canvas aria-hidden="true" transition:persist="background"></canvas>
         <Navigation />
         <main transition:animate="slide">
             <slot />
         </main>
         <ClientRouter />
         <footer>
-            <p>© Wojciech Swiecicki 2025</p>
+            <p>
+                © Wojciech Święcicki {new Date().getFullYear()} · <a href={`mailto:${SITE.email}`}>Email</a> ·
+                <a href={SITE.socials.linkedin}>LinkedIn</a> · <a href={SITE.socials.github}>GitHub</a>
+            </p>
         </footer>
     </body>
     <script is:inline data-goatcounter="https://wswiecicki.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -51,22 +55,19 @@ const seo = Astro.props;
         font-family: 'Ubuntu Mono', monospace;
     }
 
-    main {
-        padding-bottom: 40px;
-    }
-
     footer {
-        position: fixed;
-        left: 0;
-        bottom: 0;
         width: 100%;
         background-color: var(--color-bg-primary);
         color: var(--color-text-primary);
         text-align: center;
-        padding: 8px 8px;
+        padding: 1rem 8px;
         font-size: 0.8em;
         border-top: 1px solid var(--color-border-item-translucent);
-        z-index: 1;
+    }
+
+    footer a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
     }
 
     footer p {

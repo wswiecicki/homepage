@@ -1,18 +1,15 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 import { SITE } from '@lib/site';
 import { getPublishedPosts, postUrl } from '@lib/blog';
+import { getWork } from '@lib/work';
+import { PROJECTS } from '@lib/projects';
+import { OFFERS } from '@lib/offers';
 
 const PLAIN_TEXT = { 'Content-Type': 'text/plain; charset=utf-8' };
 
 export const GET: APIRoute = async () => {
     const posts = await getPublishedPosts();
-    const projects = (await getCollection('projects')).sort(
-        (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
-    );
-    const about = (await getCollection('about')).sort(
-        (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
-    );
+    const work = await getWork();
 
     const lines = [
         `# ${SITE.name}`,
@@ -29,17 +26,16 @@ export const GET: APIRoute = async () => {
                 ` (published ${post.data.pubDate.toISOString().slice(0, 10)})`
         ),
         '',
-        '## Projects',
+        '## Work',
         '',
-        `See: ${SITE.url}/projects/`,
+        `See: ${SITE.url}/work/`,
         '',
-        ...projects.map((project) => `- ${project.data.title}`),
+        ...work.map((item) => `- ${item.data.title}: ${item.data.summary}`),
+        ...PROJECTS.map((project) => `- ${project.title}: ${project.text}`),
         '',
-        '## About',
+        '## Hire',
         '',
-        `See: ${SITE.url}/about/`,
-        '',
-        ...about.map((section) => `- ${section.data.title}`),
+        ...OFFERS.map((offer) => `- ${offer.title}, ${offer.time}, ${offer.price}: ${offer.text}`),
         '',
         '## Contact',
         '',

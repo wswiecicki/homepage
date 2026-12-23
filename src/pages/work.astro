@@ -1,0 +1,122 @@
+---
+import { render } from 'astro:content';
+import PageBase from '@layouts/PageBase.astro';
+import { getWork } from '@lib/work';
+import { PROJECTS } from '@lib/projects';
+
+const items = await Promise.all(
+    (await getWork()).map(async (item) => ({ item, Content: (await render(item)).Content }))
+);
+---
+
+<PageBase
+    title="Work"
+    description="Test frameworks, test orchestration on Kubernetes, testing agents, AI evaluation and performance engineering."
+>
+    <div class="page">
+        <h1>Work</h1>
+        {
+            items.map(({ item, Content }) => (
+                <article id={item.id}>
+                    <div>
+                        <h2>{item.data.title}</h2>
+                        <p class="stack">{item.data.stack.join(', ')}</p>
+                    </div>
+                    <div class="text">
+                        <Content />
+                    </div>
+                </article>
+            ))
+        }
+        <h2 class="more-title">Also worked on</h2>
+        <div class="projects">
+            {
+                PROJECTS.map((project) => (
+                    <section id={project.id}>
+                        <h3>{project.title}</h3>
+                        <p>{project.text}</p>
+                    </section>
+                ))
+            }
+        </div>
+        <p><a href="/#hire">Projects and prices</a></p>
+    </div>
+</PageBase>
+
+<style>
+    h1 {
+        margin: 0 0 2.5rem;
+        font-size: clamp(2.1rem, 5.2vw, 3.9rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        color: var(--color-text-strong);
+    }
+
+    article {
+        display: grid;
+        gap: 0.5rem 2rem;
+        padding: 2rem 0;
+        border-top: 1px solid var(--color-border-item-translucent);
+        scroll-margin-top: 1rem;
+    }
+
+    article h2 {
+        margin: 0;
+        font-size: 1.6rem;
+        line-height: 1.25;
+        color: var(--color-text-strong);
+    }
+
+    .page .stack {
+        margin: 0.5rem 0 0;
+        font-family: 'Ubuntu Mono', monospace;
+        font-size: 1rem;
+        max-width: 30ch;
+    }
+
+    .text > :global(p:first-child) {
+        margin-top: 0;
+    }
+
+    .text > :global(p:last-child) {
+        margin-bottom: 0;
+    }
+
+    .more-title {
+        margin: 2.5rem 0 0;
+        font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+        color: var(--color-text-strong);
+    }
+
+    .projects {
+        display: grid;
+        gap: 2rem 3rem;
+        margin: 1.75rem 0 3rem;
+    }
+
+    .projects section {
+        scroll-margin-top: 1.5rem;
+    }
+
+    .projects h3 {
+        margin: 0;
+        font-family: 'Lato', sans-serif;
+        font-size: 1.25rem;
+        color: var(--color-text-strong);
+    }
+
+    .page .projects p {
+        margin: 0.4rem 0 0;
+    }
+
+    @media (min-width: 786px) {
+        .projects {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        article {
+            grid-template-columns: 2fr 3fr;
+            padding: 2.75rem 0;
+        }
+    }
+</style>

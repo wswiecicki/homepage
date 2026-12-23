@@ -8,12 +8,16 @@ type Star = {
     radius: number;
     color: string;
 };
+let started = false;
+
 const background = () => {
+    if (started || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = document.querySelector('canvas');
     if (!canvas) return;
 
     const context = canvas.getContext('2d');
     if (!context) return;
+    started = true;
 
     let excitedMode = false;
 
@@ -149,55 +153,38 @@ const background = () => {
 
     document.addEventListener('mousemove', throttle(onMouseMove, 10));
 
-    const emailLink = document.querySelector('a[href^="mailto:"]');
-    const githubLink = document.querySelector('a[href^="https://github.com"]');
-    if (emailLink && githubLink) {
-        let excitedTimeout: ReturnType<typeof setTimeout> | null = null;
+    let excitedTimeout: ReturnType<typeof setTimeout> | null = null;
 
-        const excite = () => {
-            excitedMode = true;
-            maxStars = 512;
-            starsOnMouseMove = 40;
-            starGrow = 0.3;
-            slowStarThreshold = maxStars / 2;
-            baseAlpha = 1;
+    const unexcite = () => {
+        excitedMode = false;
+        maxStars = 256;
+        starsOnMouseMove = 10;
+        starGrow = 0.1;
+        slowStarThreshold = maxStars / 2;
+        baseAlpha = 0.2;
+    };
 
-            if (excitedTimeout) clearTimeout(excitedTimeout);
-            excitedTimeout = setTimeout(() => {
-                excitedMode = false;
-                maxStars = 256;
-                starsOnMouseMove = 10;
-                starGrow = 0.1;
-                slowStarThreshold = maxStars / 2;
-                baseAlpha = 0.2;
-            }, 1000);
-        };
+    const excite = () => {
+        excitedMode = true;
+        maxStars = 512;
+        starsOnMouseMove = 40;
+        starGrow = 0.3;
+        slowStarThreshold = maxStars / 2;
+        baseAlpha = 1;
 
-        const unexcite = () => {
-            excitedMode = false;
-            maxStars = 256;
-            starsOnMouseMove = 10;
-            starGrow = 0.1;
-            slowStarThreshold = maxStars / 2;
-            baseAlpha = 0.2;
-        };
+        if (excitedTimeout) clearTimeout(excitedTimeout);
+        excitedTimeout = setTimeout(unexcite, 1000);
+    };
 
-        emailLink.addEventListener('mouseenter', () => {
-            excite();
-        });
+    const contactLink = (event: Event) =>
+        (event.target as Element | null)?.closest?.('a[href^="mailto:"], a[href^="https://github.com"]');
 
-        githubLink.addEventListener('mouseenter', () => {
-            excite();
-        });
-
-        emailLink.addEventListener('mouseleave', () => {
-            unexcite();
-        });
-
-        githubLink.addEventListener('mouseleave', () => {
-            unexcite();
-        });
-    }
+    document.addEventListener('mouseover', (event) => {
+        if (contactLink(event)) excite();
+    });
+    document.addEventListener('mouseout', (event) => {
+        if (contactLink(event)) unexcite();
+    });
 
     draw();
 };

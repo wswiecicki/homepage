@@ -42,6 +42,18 @@ describe('permalinks', () => {
     });
 });
 
+describe('redirects', () => {
+    test('the old projects and about URLs still lead somewhere', async () => {
+        assert.match(await read('_redirects'), /^\/projects\/\* +\/work\/ +301$/m);
+        assert.match(await read('_redirects'), /^\/about\/\* +\/ +301$/m);
+        assert.ok(await exists('work/index.html'));
+    });
+
+    test('there is a custom 404 page', async () => {
+        assert.ok(await exists('404.html'));
+    });
+});
+
 describe('head metadata', () => {
     let pages;
     before(async () => {
@@ -82,7 +94,7 @@ describe('head metadata', () => {
             const href = html.match(/<link rel="canonical" href="([^"]*)"/)[1];
             assert.ok(href.startsWith(ORIGIN), `${file} canonical is not absolute: ${href}`);
 
-            const ownPath = file.slice(DIST.length).replace(/index\.html$/, '');
+            const ownPath = file.slice(DIST.length).replace(/index\.html$/, '').replace(/^\/404\.html$/, '/404/');
             const expected = `${ORIGIN}${ownPath}`;
             assert.equal(href, expected, `${file} canonical "${href}" does not match its own path "${expected}"`);
         }
@@ -149,7 +161,7 @@ describe('llms.txt', () => {
     test('leads with the positioning line and lists posts absolutely', async () => {
         const body = await read('llms.txt');
         assert.ok(body.startsWith('# Wojciech Święcicki'));
-        assert.ok(body.includes('Validating and building AI systems'));
+        assert.ok(body.includes('I build test frameworks, test orchestration platforms'));
         assert.ok(body.includes(`${ORIGIN}/blog/property-based-testing/`));
     });
 

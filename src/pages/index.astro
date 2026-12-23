@@ -1,53 +1,253 @@
 ---
-import PageBase from '../layouts/PageBase.astro';
+import PageBase from '@layouts/PageBase.astro';
+import { SITE } from '@lib/site';
+import { getWork } from '@lib/work';
+import { getPublishedPosts, postPath } from '@lib/blog';
+import { PROJECTS } from '@lib/projects';
+import { OFFERS } from '@lib/offers';
+
+const work = await getWork();
+const posts = (await getPublishedPosts()).slice(0, 3);
 ---
 
-<PageBase
-    title="Wojciech Święcicki — AI validation & agentic systems"
-    isHome={true}
->
-    <header>
-        <h1>Wojciech Święcicki</h1>
-        <h2>Lead Platform & Test Engineer</h2>
-        <p class="positioning">Validating and building AI systems — agent evaluation, RAG, fine-tuning.</p>
-        <a class="cta" href="/projects/">See my work&nbsp;→</a>
-    </header>
+<PageBase title="Wojciech Święcicki · Quality platform engineer" isHome={true}>
+    <div class="page">
+        <header>
+            <h1>
+                I build test frameworks, the platforms that run them, and agents that write and repair the tests.
+            </h1>
+            <div class="bio">
+                <p>
+                    I'm a quality platform engineer in Poznań. At the moment I work for a B2B SaaS company, on testing
+                    agents and the infrastructure behind them. Before that I spent three years at a global pharma
+                    company, leading a team of up to eight and building the test framework that 250+ of its projects
+                    run on.
+                </p>
+            </div>
+            <p class="links">
+                <a href="#hire">Projects and prices</a>
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </p>
+        </header>
+
+        <section aria-labelledby="work-title">
+            <h2 id="work-title" class="visually-hidden">Work</h2>
+            {
+                work.map((item) => (
+                    <a class="row" href={`/work/#${item.id}`}>
+                        <h3>{item.data.title}</h3>
+                        <p>{item.data.summary}</p>
+                    </a>
+                ))
+            }
+        </section>
+
+        <section class="split" aria-labelledby="more-title">
+            <h2 id="more-title">Also worked on</h2>
+            <ul class="more">
+                {
+                    PROJECTS.map((project) => (
+                        <li>
+                            <a href={`/work/#${project.id}`}>{project.title}</a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </section>
+
+        <section id="hire">
+            <h2 class="big">Hire me</h2>
+            <p>Fixed price, agreed before I start. I do the work myself, in your repository, through pull requests.</p>
+            <div class="offers">
+                {
+                    OFFERS.map((offer) => (
+                        <div class="offer">
+                            <div>
+                                <h3>{offer.title}</h3>
+                                <p class="price">
+                                    {offer.price}
+                                    <span>{offer.time}</span>
+                                </p>
+                            </div>
+                            <p>{offer.text}</p>
+                        </div>
+                    ))
+                }
+            </div>
+            <p class="note">
+                Prices are net of VAT. You own the code. Send me a link, a failing build or a description of the
+                problem: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </p>
+        </section>
+
+        <section class="split" aria-labelledby="blog-title">
+            <h2 id="blog-title">Blog</h2>
+            <div>
+                {
+                    posts.map((post) => (
+                        <p>
+                            <a href={postPath(post)}>{post.data.title}</a>
+                        </p>
+                    ))
+                }
+            </div>
+        </section>
+    </div>
 </PageBase>
 
 <style>
-    header {
-        margin: 2rem;
-        position: absolute;
-        bottom: 0;
-        font-style: normal;
-        text-shadow: 0 0 8px #b1ada350;
+    h1 {
+        margin: 0;
+        max-width: 21ch;
+        font-size: clamp(2.1rem, 5.2vw, 3.9rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        color: var(--color-text-strong);
     }
-    header h1,
-    header h2,
-    header p {
+
+    .bio {
+        margin-top: 1.75rem;
+    }
+
+    .page .bio p {
+        margin: 0 0 1rem;
+    }
+
+    .row {
+        display: grid;
+        gap: 0.35rem 2rem;
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--color-border-item-translucent);
+    }
+
+    header + section {
+        margin-top: 2.5rem;
+        border-bottom: 1px solid var(--color-border-item-translucent);
+    }
+
+    .row h3 {
+        margin: 0;
+        font-family: 'Lato', sans-serif;
+        font-size: 1.6rem;
+        line-height: 1.25;
+        color: var(--color-text-strong);
+        transition: color 200ms;
+    }
+
+    .page .row p {
+        margin: 0;
+    }
+
+    .row:hover h3 {
+        color: var(--color-accent-text);
+    }
+
+    .page .bio p {
+        max-width: 68ch;
+    }
+
+    .page .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 2rem;
+        margin: 0.5rem 0 0;
+    }
+
+    .split {
+        display: grid;
+        gap: 1rem 2rem;
+        padding: 1.75rem 0;
+    }
+
+    .split h2 {
+        margin: 0;
+        font-size: 1.6rem;
+        line-height: 1.25;
+        color: var(--color-text-strong);
+    }
+
+    .page .split p {
+        margin: 0;
+    }
+
+    .more {
+        list-style: none;
         margin: 0;
         padding: 0;
+        display: grid;
+        gap: 0.6rem 2rem;
+        font-size: 1.125rem;
+        line-height: 1.4;
     }
-    header h2 {
-        margin-top: 0.75rem;
+
+    .more a:hover {
+        color: var(--color-accent-text);
     }
-    header p {
-        margin-top: 1.5rem;
+
+    #hire {
+        margin: 3rem 0 2rem;
+        scroll-margin-top: 1.5rem;
     }
-    .positioning {
-        font-family: 'Ubuntu Mono', monospace;
-        max-width: 34rem;
+
+    .big {
+        margin: 0;
+        font-size: clamp(2rem, 4.5vw, 3.2rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--color-text-strong);
     }
-    .cta {
-        display: inline-block;
-        margin-top: 1.5rem;
-        margin-bottom: 1.5rem;
-        font-family: 'Ubuntu Mono', monospace;
-        font-size: 1rem;
-        text-decoration: underline;
-        text-underline-offset: 4px;
+
+    .offers {
+        margin-top: 2rem;
+        border-bottom: 1px solid var(--color-border-item-translucent);
     }
-    .cta:hover {
-        text-shadow: 0 0 6px var(--color-text-shadow-hover);
+
+    .offer {
+        display: grid;
+        gap: 0.6rem 2rem;
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--color-border-item-translucent);
+    }
+
+    .offer h3 {
+        margin: 0;
+        font-family: 'Lato', sans-serif;
+        font-size: 1.35rem;
+        line-height: 1.25;
+        color: var(--color-text-strong);
+    }
+
+    .page .offer p {
+        margin: 0;
+    }
+
+    .page .offer .price {
+        margin-top: 0.35rem;
+        color: var(--color-accent-text);
+    }
+
+    .price span {
+        margin-left: 0.75rem;
+        color: var(--color-text-primary);
+    }
+
+    .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    @media (min-width: 786px) {
+        .row,
+        .split,
+        .offer {
+            grid-template-columns: 2fr 3fr;
+        }
+
+        .more {
+            grid-template-columns: 1fr 1fr;
+        }
     }
 </style>

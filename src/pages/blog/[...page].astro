@@ -16,7 +16,7 @@ const { page }: { page: Page<Post> } = Astro.props;
 
 <PageBase
     title={page.currentPage === 1 ? 'Blog' : `Blog — page ${page.currentPage}`}
-    description="Writing on AI validation, testing agentic systems, LLM evaluation, and quality engineering."
+    description="Writing on testing: property-based testing, test automation and what it takes to trust a green build."
     noindex={page.currentPage > 1}
     jsonLd={[blogSchema(page.data)]}
 >
