@@ -1,7 +1,7 @@
 export const SITE = {
     url: 'https://www.wswiecicki.pl',
     name: 'Wojciech Święcicki',
-    jobTitle: 'Quality platform engineer',
+    jobTitle: 'Test platform architect',
     description: 'I build test frameworks, test orchestration platforms and AI agents that write, repair and review tests.',
     email: 'wojciech.swiecicki1@gmail.com',
     locale: 'en',
@@ -15,6 +15,8 @@ export const SITE = {
         'Test orchestration',
         'AI testing agents',
         'LLM evaluation',
+        'Observability',
+        'Quality metrics',
         'Playwright',
         'k6',
         'Kubernetes',

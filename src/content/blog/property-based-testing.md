@@ -2,7 +2,7 @@
 title: 'An argument for property-based testing'
 pubDate: 2025-05-31
 updatedDate: 2026-12-23
-description: 'Exploring the power of property-based testing with Vitest and fast-check.'
+description: 'What property-based testing is, how it differs from fuzzing, and a worked example in Vitest and fast-check.'
 author: 'Wojciech'
 tags:
     [

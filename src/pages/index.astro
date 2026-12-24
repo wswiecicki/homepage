@@ -2,15 +2,13 @@
 import PageBase from '@layouts/PageBase.astro';
 import { SITE } from '@lib/site';
 import { getWork } from '@lib/work';
-import { getPublishedPosts, postPath } from '@lib/blog';
 import { PROJECTS } from '@lib/projects';
 import { OFFERS } from '@lib/offers';
 
 const work = await getWork();
-const posts = (await getPublishedPosts()).slice(0, 3);
 ---
 
-<PageBase title="Wojciech Święcicki · Quality platform engineer" isHome={true}>
+<PageBase title="Wojciech Święcicki · Test platform architect" isHome={true}>
     <div class="page">
         <header>
             <h1>
@@ -18,10 +16,18 @@ const posts = (await getPublishedPosts()).slice(0, 3);
             </h1>
             <div class="bio">
                 <p>
-                    I'm a quality platform engineer in Poznań. At the moment I work for a B2B SaaS company, on testing
-                    agents and the infrastructure behind them. Before that I spent three years at a global pharma
-                    company, leading a team of up to eight and building the test framework that 250+ of its projects
-                    run on.
+                    I'm a test platform architect. I design how software gets tested and released, and I build the
+                    systems that do it.
+                </p>
+                <p>
+                    I led a team at a global pharma company, reviewed their architecture and delivered testing
+                    standards for 1,000+ applications.
+                </p>
+                <p>
+                    Today I work on quality and the AI around it: agents that generate tests, heal them and explore
+                    the product for bugs, the knowledge graphs they work from, evaluations that show whether they can
+                    be trusted, and governance that sets what they may change on their own. I also build the
+                    observability for it, from test coverage and flakiness to escaped defects and DORA metrics.
                 </p>
             </div>
             <p class="links">
@@ -57,7 +63,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 
         <section id="hire">
             <h2 class="big">Hire me</h2>
-            <p>Fixed price, agreed before I start. I do the work myself, in your repository, through pull requests.</p>
+            <p>Fixed price, agreed before starting.</p>
             <div class="offers">
                 {
                     OFFERS.map((offer) => (
@@ -78,19 +84,6 @@ const posts = (await getPublishedPosts()).slice(0, 3);
                 Prices are net of VAT. You own the code. Send me a link, a failing build or a description of the
                 problem: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </p>
-        </section>
-
-        <section class="split" aria-labelledby="blog-title">
-            <h2 id="blog-title">Blog</h2>
-            <div>
-                {
-                    posts.map((post) => (
-                        <p>
-                            <a href={postPath(post)}>{post.data.title}</a>
-                        </p>
-                    ))
-                }
-            </div>
         </section>
     </div>
 </PageBase>
@@ -164,10 +157,6 @@ const posts = (await getPublishedPosts()).slice(0, 3);
         font-size: 1.6rem;
         line-height: 1.25;
         color: var(--color-text-strong);
-    }
-
-    .page .split p {
-        margin: 0;
     }
 
     .more {

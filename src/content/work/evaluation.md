@@ -1,6 +1,6 @@
 ---
 title: 'AI evaluation'
-order: 4
+order: 5
 summary: 'Evaluation pipelines for LLM applications and agents, running in CI. One of them covers an internal assistant available to 90,000+ people.'
 stack: ['Python', 'DeepEval', 'Giskard', 'Ragas', 'Promptfoo', 'Braintrust']
 ---

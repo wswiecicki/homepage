@@ -1,6 +1,6 @@
 ---
 title: 'Performance'
-order: 5
+order: 6
 summary: 'k6 extended in Go to reach streaming protocols and databases, Oracle included. Load, chaos and fault injection for microservices and queues.'
 stack: ['Go', 'k6', 'Grafana', 'Kubernetes']
 ---
